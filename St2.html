@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <button onclick="storeName()">Set Name</button>
+
+    <button onclick="getName()">Get Name</button>
+    <p id="displayName"></p>
+    <button onclick="deleteName()">Delete Name</button>
+    <button onclick="clearStorage()">Clear Items</button>
+    <button onclick="storeSession()">Store  id in session</button>
+
+    <script>
+        //console.log(window)
+
+
+
+
+        // this storage persisatnces stored in straing format key and value also
+        function storeSession(){
+             sessionStorage.setItem("session",`${Math.random()*10}`)
+
+        }
+
+        
+
+
+        //display name on refresh/load  if name is present in  local storage
+         const p= document.getElementById("displayName")
+         const name=localStorage.getItem("name")
+         localStorage.setItem("gender" ,"male")
+         localStorage.setItem("location","hyderabad")
+
+         if(name){
+            p.textContent=name
+         }
+
+
+        function storeName(){
+            localStorage.setItem("name" ,"nitesh")
+        }
+
+
+
+        function getName(){
+            const name=localStorage.getItem("name")
+            document.getElementById("displayName").textContent=name
+
+        }
+        function deleteName(){
+            localStorage.removeItem("name")
+
+        }
+
+      function clearStorage(){
+        localStorage.clear()
+
+            
+        }
+
+
+        console.log(localStorage.getItem("name"))
+
+
+
+
+
+    </script>
+    
+</body>
+</html>

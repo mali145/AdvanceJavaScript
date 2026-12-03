@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //  if browser  is not support    any methods  we create map if not create  polyfills
+
+         const arr=[1,2,3,4]
+        Array.prototype.map=undefined
+        if(!Array.prototype.map){
+
+            console.log("brower is not supporting map function")
+            Array.prototype.map=function(callback){
+                
+
+                const result=new Array(this.length).fill(undefined)
+                //  iterate through input and call caallback . the return value from callback
+                // will be added in result array
+
+
+                // [2,4,6,8]
+                for(let i=0; i<this.length ;i++){
+                    result[i]=callback(this[i],i ,result)
+                }
+                // console.log(result)
+
+                return result
+
+            }
+            
+        }
+        const double=arr.map((num)=>num*2)
+        console.log(double)
+        // console.log(Array.prototype,"array prototype")
+
+
+
+
+
+
+
+
+        //interview imp Pollyfill custom function for Promises all ,promises race and promises any
+        
+        Promise.all=undefined
+
+        console.log(Promise.all, "Promises prototype")
+
+        if(!Promise.all){
+        Promise.all=function(promise){
+            const result=[]
+            return new Promise((resolve ,reject)=>{
+
+            
+            promises.array.forEach((promise,index) => {
+                promise
+                .then((response)=>{
+
+                    result[index]=response
+                    // update count if the promises to check if aall promises is fulfilled
+                    count++
+
+                })
+                .catch((err)=>{
+                    // if  any  promises is rejected it reject th result promise
+                    reject(err)
+                })
+                .finally(()=>{
+                    //  if all promises are fulfilled the resolve
+                    if(count ===promise.length){
+                        resolve(result)
+
+                    }
+
+                })
+
+                
+        
+                
+            })
+
+            
+             })
+
+
+             }
+
+
+         }
+
+        //  custom fucntion for promise settle
+        Promise.allSettled=undefined
+        
+        console.log(promise.allSettled,"promise prototype")
+
+
+        //   debouncing athelics imp topic
+
+    
+         
+
+
+
+ 
+        
+        
+function one(){
+    return new Promise((resolve,rejected)=>{
+        setTimeout(()=>{
+            // console.log("function two is executed")
+             resolve("function one is executed")
+
+        },1000)
+
+    })
+ }
+
+
+ function two(){
+    return new Promise((resolve,rejected)=>{
+        setTimeout(()=>{
+            // console.log("function two is executed")
+             resolve("function two is executed")
+
+        },1000)
+
+    })
+ }
+
+
+function three(){
+    return new Promise((resolve,rejected)=>{
+        setTimeout(()=>{
+            // console.log("function three is executed")
+             rejected("function three is executed")
+
+        },500)
+
+    })
+ }
+
+
+
+
+
+
+
+
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Car{
+            constructor(){
+                this.status="unstart"
+
+            }
+            
+            start(){
+
+                
+               this.#startEngine();
+               this.#fuelEngine();
+               this.#startPiston();
+               this.status="start"
+               
+             
+                
+
+            }
+           #startEngine(){
+            // console.log("engine  is start")
+
+             }
+            #fuelEngine(){
+                // console.log("fuel is full in car")
+
+
+             }
+             #startPiston(){
+                // console.log("startPiston in car")
+
+             }
+        }
+
+    const newCar =new  Car()
+
+
+    newCar.start()
+    console.log(newCar)
+
+    class FoodOrder{
+
+
+
+        constructor(){
+            this.status="pending"
+
+        }
+
+        order(){
+            this.#takeResturantConfirmation();
+            this.#checkFoodAvailable();
+            this.#checkIfDeliveryPartnerIsAvailable();
+
+            this.status="orderPlaces"
+
+
+
+        }
+        #takeResturantConfirmation(){
+            console.log("resturant confirmed")
+        }
+        #checkFoodAvailable(){
+            console.log("food is available")
+        }
+        #checkIfDeliveryPartnerIsAvailable(){
+            console.log("delivery Partner available")
+        }
+
+    }
+
+
+  const firstOrder=new FoodOrder()
+  firstOrder.order()
+//   console.log(firstOrder)
+
+
+//polymorphism
+
+    class PaymentMode{
+          pay(){
+               console.log(" payment is done in cash")
+        }
+   }
+    
+
+
+   class upiMode extends PaymentMode{
+        pay(){
+            console.log(" payment is done in upimode")
+        }
+   }
+
+
+   class  cardMode extends PaymentMode{
+        pay(){
+            console.log(" payment is done in card")
+        }
+   }
+   // using upi
+   const paymentUsingUpi=new upiMode()
+   paymentUsingUpi.pay()
+   //card
+    const paymentUsingCard=new cardMode()
+   paymentUsingCard.pay()
+   //default
+    const paymentUsingdefault=new PaymentMode()
+   paymentUsingdefault.pay()
+
+
+    
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+
+
+    // Regular Function
+
+    function displayname() {
+
+
+    }
+    // properties called prototype it is nothing but a emty object
+    // every function have empty object and have a property called prototype
+
+    // console.log(displayname.prototype ,'displayName prototype')
+
+    // console.log(CreateProduct.prototype ,"CreateProduct  prototype")
+
+
+    // create a constructor function start with capital letters
+     function CreateProduct(name ,price ,category){
+        //{}
+        this.name=name;
+        this.price=price;
+        this.category=category
+
+    // find total price by constructor
+
+    // this.totalPrice =function(){
+    //     return this.price + 1.00
+    // }
+
+
+
+        // console.log(this,'this is create product')
+
+
+     } 
+
+     
+
+     CreateProduct.prototype.totalPrice=function(){
+        return this.price + 1.00
+     }
+
+    console.log(CreateProduct.prototype)
+
+
+
+      // instead used all the method from contruction
+    const product1=new CreateProduct("pen" ,"20","non-electronic")
+    const product2=new CreateProduct("Book","4500","non-electronic")
+
+    //  console.log(product1, product2)
+    console.log(product1.totalPrice() ,product2)
+     
+    </script>
+    
+</body>
+</html>

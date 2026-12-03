@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onsubmit="storeName()">Store Nmae</button>
+    <button onsubmit="getName()">Get Name</button>
+    <button onsubmit="deleteName()">Delete Name</button>
+    <button onsubmit="clearStrorage()">Clear Storage</button>
+    <button onsubmit="">Store id in session</button>
+    
+
+    <p id="displayName"></p>
+
+
+
+  
+
+    <script>
+
+        //display name on the page referesh /load if name is name is present in local
+
+        const p=document.getElementById("displayName")
+
+         const name=localStorage.getItem("name")
+
+        localStorage.setItem("gender","female")
+        localStorage.setItem("location" ,"hyderabad")
+
+
+         sessionStorage.setItem("session-storage" `9`)
+
+        if(name){
+
+            p.textContent=name
+        }
+
+
+
+        function storeName(){
+            localStorage.setItem("name","maliha")
+        }
+
+
+        function getName(){
+            const name=localStorage.getName("name")
+            
+            p.textContent=name
+
+        }
+
+        function deleteName(){
+            localStorage.removeItem("name")
+        }
+
+        function clearStrorage(){
+
+            localStorage.clear()
+
+        }
+           
+        console.log(localStorage.getItem("name"))
+       
+
+
+    </script>
+
+    
+</body>
+</html>

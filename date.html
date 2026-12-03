@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="date"></p>
+
+    <input type="date" id="input">
+
+    <button disabled>Buy Alcohol</button>
+    <form >
+        <input type="text" placeholder="enter Name">
+        <input type="email" placeholder="Email">
+        <input type="phone" placeholder="phone">
+
+
+    </form>
+
+
+    <script>
+        const p=document.getElementById("date")
+
+
+
+
+
+        const input=document.getElementById("input")
+
+        const button=document.querySelector("button")
+        // const newBirthdate= new date("23/05/1996")
+
+        setInterval(()=>{
+            const date=new Date()
+            p.innerText=date
+
+
+        },1000)
+        
+
+        const date=new Date()
+        console.log(date.getFullYear(),date.getMonth(),date.getHours() ,date.getMinutes())
+
+        input.addEventListener(" click",()=>{
+            console.log(e.target.value,"input value")
+
+            const userBob=new Date(e.target.value).getFullYear()
+
+            const currentYear=new Date().getFullYear()
+            console.log(currentYear,userBob,currentYear-userBob>=21)
+
+            //check if the user id older than 20
+        if(currentYear-userBob>=21){
+
+            button.disabled=false
+
+        }
+  
+        else{
+            button.disabled=true
+        }
+
+
+        })
+        
+
+
+
+
+        // date.getFullYear()
+
+
+
+
+
+        console.log(date)
+
+
+       //create  class
+        class Student{
+            constructor(name, email,phone){
+                this.name=name
+                this.email=email
+                this.phone=phone
+            }
+            diplayDetails(){
+                console.log(this.name,this.email)
+            }
+        }
+        const studentOne=new Student("nitesh" ,"nitesh@gmail.com" ,876335551)
+
+        studentOne.diplayDetails()
+
+
+
+
+        console.log(studentOne)
+        /// 4 piiler of class
+        // abstraction
+        //inheretances 
+        //polymorphish
+        //encapsulation
+
+
+
+
+
+
+    </script>
+    
+</body>
+</html>

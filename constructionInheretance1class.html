@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function Student(name ,email,phone){
+            //this={}
+            this.name=name;
+            this.email=email;
+            this.phone=phone;
+
+            // this.displayDetails=function(){
+            //     console.log(this.name ,this.email,this.phone)
+            // }
+
+
+
+
+        }
+        Student.prototype.displayDetails=function(){
+            console.log(this.name ,this.email,this.phone)
+        }
+
+
+
+
+
+
+
+        function Employee(name,email,phone,salary){
+            //this ={}
+
+            // change the context of this keyword for constructor staudent
+            //and it will  map date to the object
+            Student.call(this,name,email,phone)
+            this.salary=salary
+        }
+
+
+        //Inherit propertise from parent constructor student
+        
+        // Employee.prototype={...Student.prototype}
+        //  Employee.prototype=Object.create()
+        //Inherit methods from student to Employee
+        // Employee.prototype=Object.create(Student.prototype)
+        
+        //change the constructor name for employee name for employye protoype
+        Employee.prototype.constructor =Employee
+        console.log( Employee.prototype.constructor)
+
+        // has own properties it give us how we create it five
+        console.log(Employee.prototype)
+
+         
+        
+
+
+        Employee.prototype.displaySalary=function(){
+            console.log(this.salary)
+        }
+
+
+
+        //  whether check dispalysalary method is present in construtor or it inheret from the parent
+        // we used object hasOwn property  if the object have a property or not
+        // and it is return boolean values
+        
+        // console.log(Employee.prototype.constructor,"constructor")
+        // console.log(Employee.prototype)
+
+
+
+        // console.log("Employee prototype =>e", Employee.prototype,"student Prototype =>", Student.prototype ,"empooye prototype")
+
+
+        const employeeOne=new Employee("nitest" ,"nitesh@gmail.com" ,82724262,100000)
+    
+     // hasOwnProperties  will check strictly if the properties is present in the object
+        console.log(employeeOne.hasOwnProperty("name")," has own property")
+//
+        console.log(employeeOne.hasOwnProperty("displaySalary")," has own property")
+        //when we wwant to check if the  property in inheret we used in  method
+        //in check whether the properties is inheret from parent
+        console.log("displaySalary" in employeeOne)
+        
+
+        // console.log(employeeOne)
+
+        
+
+    
+        // const studentOne=new Student("lohith" ,"lohit@gmail" ,890567009)
+        // const studentTwo=new  Student("viplove" ,"viplove@gmail.com" ,7426379782)
+
+        // console.log(studentOne, studentTwo)
+        // studentOne.displayDetails()
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // class Customer{
+            
+        //     constructor(name ,email,phone,adress){
+        //         // {name: undefined}
+        //         this.name=name;
+        //         this.email=email;
+        //         this.phone=phone;
+        //         this.adress=adress;
+
+        //     }
+
+
+        //     // _balance=0
+        //     //getter are majorly used in private filed only
+
+
+
+        //     //create private field  which can't be acessed outside of class
+        //     #balance=0
+
+
+        //     //Getter in class
+
+        //     get balance(){
+        //         console.log("Enter the pin to get access")
+        //         return `${this.name}  has  ${this.#balance}`
+        //     }
+
+
+
+            // setter  in class // withdraw deposite
+            // set balance(creditAmount){
+
+
+
+            //     this.#balance+=creditAmount
+
+             
+            
+            
+            // }
+
+             //setter in class
+            //   set balance(creditAmount){
+                // if( typeof creditAmount!=="number" || creditAmount<=0){
+                //     return "Enter the valid Amount"
+                // }
+
+                // this.#balance +=creditAmount
+
+    
+            // }
+
+
+            // //withdraw set method
+
+            // set withdraw(withdrawAmount){
+
+            //     if(typeof withdrawAmount !="number"){
+            //         return "Enter the valid Amount"
+            //     }
+            //     if(withdrawAmount> this.#balance){
+            //         return "Insufficient Amount"
+            //     } 
+            //   this.#balance -=withdrawAmount
+
+
+        //     }
+
+
+
+
+        
+        
+        
+        //     // static method  when we want to acesss class specific information
+
+        //     static getInterestRate(amount){
+
+        //           return (amount*12)/100
+        //     }
+
+
+
+
+        // }
+
+        //      
+
+
+
+
+
+
+        // const CustomerOne=new  Customer("nitesh","nitesh@gmail.com" ,982773627,"hyd")
+
+
+        // /// updating used set
+
+        // CustomerOne.balance=100
+        // CustomerOne.balance=200
+        // CustomerOne.withdraw=50
+
+        // console.log(CustomerOne.balance,"customer balances")
+
+
+        // console.log(Customer.getInterestRate(25000))
+
+       //  console.log(CustomerOne.#balance,"direct acees")
+
+        // console.log(CustomerOne,"customer one")
+
+
+        class Bank{
+            constructor(bankName,bankBranch ,ifscCode){
+                this.bankName=bankName;
+                this.bankBranch=bankBranch;
+                this.ifscCode=ifscCode;
+
+            }
+            displayBranchName(){
+                console.log(this.bankBranch)
+            }
+            displayifscCode(){
+                console.log(this.bankBranch)
+            }
+
+
+
+        }
+
+
+        class Customer extends Bank{
+
+            constructor(bankName,bankBranch ,ifscCode,customerName ,customerPhone){
+
+                super(bankName,bankBranch ,ifscCode)
+                this.customerName=customerName
+                this.customerPhone=customerPhone
+            }
+
+            displayCustomerName(){
+                console.log(this.customerName)
+            }
+
+            displayCustomerPhone(){
+                console.log(this.customerPhone)
+            }
+            displayBranchName(){
+                console.log(`${this.name} is belong`)
+                super.displayBranchName()
+            }
+
+        }
+
+        const bank=new Bank("Axis", "gachibowli","axix00121212")
+        const customerOne=new Customer("Axis", "gachibowli","axix00121212" ,"maliha","797906788")
+        // console.log(bank ,customerOner)
+
+     
+        //a
+        customerOne.displayCustomerPhone()
+        customerOne.displayBranchName()
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

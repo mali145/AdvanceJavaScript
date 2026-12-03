@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <p>One</p>
+    <p>Two</p>
+    <p>Three</p>
+    <p>Four</p>
+
+    <button onclick="addNewPTag()">Add New P </button>
+
+    <script>
+
+        const pTagByTagName = document.getElementsByTagName("p")
+        const pTagByQuerySelector = document.querySelectorAll("p")
+
+
+        function addNewPTag(){
+            const newP = document.createElement("p")
+            newP.textContent = "New P tag"
+            document.body.appendChild(newP)
+
+
+            console.log(pTagByTagName,pTagByQuerySelector,'after adding new p tag')
+        }
+
+
+
+
+        console.log(pTagByTagName,pTagByQuerySelector)
+    </script>
+
+</body>
+
+
+</html>

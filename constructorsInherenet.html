@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function Student(name ,email,phone){
+            //this={}
+            this.name=name;
+            this.email=email;
+            this.phone=phone;
+
+            // this.displayDetails=function(){
+            //     console.log(this.name ,this.email,this.phone)
+            // }
+
+
+
+
+        }
+
+
+        Student.prototype.displayDetails=function(){
+
+            console.log(this.name ,this.email,this.phone)
+        }
+
+         function Employee(name,email,phone,salary){
+            //this ={}
+            
+            // change the context of this keyword for constructor staudent
+            //and it will  map date to the object
+            Student.call(this,name,email,phone)
+            this.salary=salary
+        }
+
+        
+
+        //Inherit methods from student to Employee
+        Employee.prototype=Object.create(Student.prototype)
+
+        console.log(Employee.prototype)
+
+
+        Employee.prototype.displaySalary=function(){
+            console.log(this.salary)
+        }
+
+        
+        //change the constructor name for employee name for employye protoype
+         Employee.prototype.constructor =Employee
+
+        console.log( Employee.prototype.constructor)
+
+        // has own properties it give us how we create it five
+        // console.log(Employee.prototype)
+
+   // we are juslink one construc func to another constructor function
+        const employeeOne=new Employee("nitest" ,"nitesh@gmail.com" ,82724262,100000)
+        //check  whwther the method is preesent in constructor or not=true
+        //  console.log(Employee.prototype.hasOwnProperty("displaySalary" ),"display Salary")
+        console.log("toString" in Employee.prototype ,"to sttring in employyee prototype")
+
+
+         //check  false
+        //  console.log(Employee.prototype.hasOwnProperty("displayDetails")," display Details")
+
+       // chec k the method is inherent fron another construct or not
+       console.log("displayDetails" in Employee.prototype)
+        
+       
+        console.log(Object.getPrototypeOf(employeeOne) )// it will five studended constructor
+       console.log(Object.getPrototypeOf(employeeOne) == Employee.prototype ,"instance and constructor protottypes")
+
+
+        employeeOne.displaySalary()
+
+        employeeOne.displayDetails()
+
+        console.log(employeeOne ,"employee one")
+        
+    
+
+
+
+    </script>
+    
+</body>
+</html>

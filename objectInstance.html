@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //whenever we created to the function in the object this keyword refer  to point the object(product)
+    const productOne={
+        name:"pen",
+        price:60,
+        category:"non-electric",
+           displayDetails : function(greeting ,userName){
+            console.log(` ${greeting}! ${userName} ${this.name} is costly ${this. category}`)
+
+
+
+    }
+
+}
+
+const productTwo={
+    name:"book",
+    price:5000,
+    category: "non- electric"
+}
+productOne.displayDetails()
+
+/*
+1. To change the context of this keywprd method call, bind & aplly
+2. We can share method within multiple object and change the context of the keywords
+3. Call method will invoke function immediately th first argument is object
+and the rest are the arguments of caaling function
+4. Apply method will invoke function immediately and first argument is object 
+and the calling function argument are passed in the array format
+5 . Bind Method  will not invoke function immediately its create copy/new refernces
+ of calling function anfd passing argument  is assume as call method
+ 
+*/
+
+//calls method used to change the context of func and it will call the func immediatly
+// we are shared methods with mukltiple object
+productOne.displayDetails.call(productTwo ,"Good afterNoon" ,"nitesh")
+// apply the diife is the way we rae send argument
+productOne.displayDetails.apply(productTwo,["Good morning" ,"umar"])
+//  bind method will not be invovke immediatley rather it will craeted a new reference of function store the func and caal it
+
+
+const bindMethod=productOne.displayDetails.bind(productTwo ,"Good afterNoon" ,"nitesh")
+console.log(bindMethod)
+
+
+
+
+
+
+
+
+    // this keyword is to referto point to someone  [or] some context 
+
+    // console.log(this ,"this object")
+
+    //every data is stored in window object ex:local storage
+
+    // console.log(window , "window object" )
+
+    product["available"] =true
+    product.available=false
+
+
+
+    delete product.available
+
+    console.log(product)
+    </script>
+    
+</body>
+</html>

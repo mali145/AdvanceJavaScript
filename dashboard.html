@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100hv ;
+            width: 100vw;
+        }
+        .filters{
+            display:  flex;
+            justify-content: space-between;
+            padding: 10px;
+
+
+        }
+
+        #addRecord{
+            height: 30px;
+            width: 60px;
+            cursor: pointer;
+            /* font-size: small; */
+            background-color: rgb(126, 126, 213);
+        }
+        .model{
+            height: 100vh;
+            width: 100vw;
+            background-color: rgb(0,0,0,0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* mistake */
+            display: none;
+
+
+        }
+        
+        .form{
+            display: flex;
+            flex-direction: column;
+            height: 40vh;
+            width: 40vw;
+            
+            
+            gap :20px;
+            background-color: white;;
+            
+
+
+
+
+        }
+
+
+
+        
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="filters">
+        <input type="text" id="searchFilter">
+        <button id="addRecord">Add</button>
+    </div>
+
+    <table border>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+
+    <tbody id="tbody">
+
+    </tbody>
+
+
+    </table>
+
+
+    <div class="model">
+        <button onsubmit="closeModel()">close</button>
+            <form  class="form">
+                <input type="text" placeholder="name">
+                <input type="text" placeholder="email">
+                <input type="text" placeholder="phone">
+                <input type="submit" value="Submit">
+            </form>
+
+        
+
+    </div>
+
+    <script>
+        const students=[
+            {id:1, name:"nitesh" ,email:"nitesh@gmail.com" ,phone:123456789},
+            { id:2, name:"minhaj" ,email:"minhaj@gmail.com" ,phone:987654321},
+            { id:3, name:"pawan" ,email:"pawan@gmail.com" ,phone:7411780580},
+            
+            { id:4, name:"shanker" ,email:"shanker@gmail.com" ,phone:678870580},
+            {id:5, name:"bhanu" ,email:"bhanu@gmail.com" ,phone:7411780580},
+            {id:6, name:"shiva" ,email:"nitin@gmail.com" ,phone:7411780580},
+
+
+
+]
+    
+
+
+    const  searchBar=document.getElementById("searchFilter")
+    const addButton=document.getElementById("addRecord")
+
+    const model=document.querySelector(".model")
+
+    const form=document.querySelector(".form")
+
+    const table=document.querySelector("table")
+
+
+    table.addEventListener("dblclick",(e)=>{
+        const td=e.target
+
+        const row=e.target.closest("tr")
+
+        console.log(td,row,"double click on table")
+        const previousVal=td.textContent
+
+        const input=document.createElement("input")
+
+        input.value=previousVal
+
+        td.innerHTML=``
+        td.appendChild("input")
+
+
+
+    })
+
+
+    form.addEventListener("submit" ,(e)=>{
+        e.preventDefault()
+        console.log(e.target.children)
+
+        const formData=e.target.children
+
+        const name=formData[0].value.trim()
+
+        const email=formData[1].value.trim()
+        const phone=Number(formData[2].value.trim())
+
+
+
+        const newStudent={ id:Math.floor(Math.random()*500), name ,email,phone}
+
+        students.push(newStudent)
+
+        renderFilterItems()
+
+
+        e.target.reset()
+        closeModel();
+
+        console.log(newStudent)
+
+
+    })
+
+
+
+    addButton.addEventListener("click",openModel)
+
+    function openModel(){
+        model.style.display="flex"
+    }
+
+    
+    function closeModel(){
+        model.style.display="none";
+    }
+
+
+
+
+
+    searchBar.addEventListener("input",renderFilterItems)
+
+
+
+   function  renderFilterItems(){
+
+
+       const text=searchBar.value
+     
+      const filterStudents=students.filter((student)=>{
+        return (
+
+            student.name.toLocaleLowerCase().includes(text.toLocaleLowerCase())||
+            student.email.toLocaleLowerCase().includes(text.toLocaleLowerCase())||
+            student.phone.toString().includes(text)
+     )
+        
+     })
+        
+
+
+        addTableRows(filterStudents)
+        console.log(filterStudents,"filter student")
+
+    }
+
+
+    const tbody=document.getElementById("tbody")
+
+
+
+      function addTableRows(data=students){
+        tbody.innerHTML=``
+
+
+        data.forEach(student => {
+                const tr=document.createElement("tr")
+                  tr.dataset.id=student.id
+        
+ 
+            tr.innerHTML=`
+             <td data-filed="name">${student.name}</td>
+            <td data-filed="email">${student.email}</td>
+            <td data-filed="phone">${student.phone}</td>
+            <td>
+                <button class="delete=btn">Delete</button>
+                <buttun onsubmit="openModel()">Edit</button>
+            </td>
+        
+            `
+
+            tbody.appendChild(tr)
+
+        
+    });
+
+}
+
+    addTableRows()
+
+
+
+
+    </script>
+</body>
+</html>

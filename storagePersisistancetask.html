@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+    
+
+</head>
+<body>
+
+    
+<form id="form"> 
+        
+        
+        <input type="text" placeholder="fName" id="one">
+        <input type="text" placeholder="lName" id="two">
+        <input type="submit" value="Submit">
+    </form>
+    
+
+
+    <ol id="list">
+
+    </ol>
+
+
+
+    <script>
+        const inputOne=document.getElementById("one")
+        const  inputTwo=document.getElementById("two")
+        const form=document.querySelector("form")
+
+
+        const ol=document.getElementById("list")
+
+
+
+        const nameValue=sessionStorage.getItem("name")
+        const lastNameValue=sessionStorage.getItem("lastName")
+
+        
+        
+
+        const names=JSON.parse(localStorage.getItem("names") || "[]")
+        
+
+
+        //check if local storage has previous data if yes then render it
+
+
+
+
+        if(names.length){
+            names.forEach(name => {
+                addItems(name)
+                
+            });
+
+        }
+
+        console.log(names ,typeof names, "stored name")
+        
+
+        //render  already saved the vali in session
+        if(nameValue){
+            inputOne.value=nameValue
+        }
+
+
+
+        if(lastNameValue){
+            inputTwo.value=lastNameValue
+        }
+
+
+        console.log(name ,lastNameValue)
+
+
+
+        inputOne.addEventListener("input",(e)=>{
+            console.log(e.target.value)
+            sessionStorage.setItem("name",e.target.value)
+
+        })
+
+
+    inputTwo.addEventListener("input",(e)=>{
+            console.log(e.target.value)
+            sessionStorage.setItem("lastName",e.target.value)
+
+        })
+
+  const name=[]
+
+
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+          const currentName={fName:inputOne.value ,lName:inputTwo.value}
+          names.push(currentName)
+          //remove the data from stiorage
+         sessionStorage.clear()
+
+
+       
+
+
+         //add new items in the list
+         addItems(currentName)
+
+
+          ///aadd new  name is add store in  local strorage
+        localStorage.setItem("names" ,JSON.stringify(names))
+
+         form.reset()
+
+
+        })
+        
+        function addItems(name){
+            const li=document.createElement("li")
+            const span=document.createElement("span")
+
+
+            span.textContent=`${name.fName} ${name.lName}`
+
+
+
+            li.appendChild(span)
+
+            ol.appendChild(li)
+
+
+        }
+
+
+
+
+    </script>
+    
+</body>
+</html>

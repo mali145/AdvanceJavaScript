@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="search">
+
+    <table id="table">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    <script>
+        const input=document.querySelector("input")
+        const tableBody=document.querySelector("#table tbody" )
+
+
+
+        input.addEventListener("input" ,(e)=>{
+            // getUserOnSearch(e.target.value)
+            debounceSearch(e.target.value)
+            
+        })
+
+
+
+
+
+        
+
+
+        function getInitialuser(){
+
+            fetch("https://dummyjson.com/users")
+            .then((response)=>response.json())
+
+            .then((data)=> renderData(data.users))
+                // console.log(data,"intial")
+                
+            
+
+            .catch((err)=>{
+                console.log(err)
+            })
+
+            
+
+            
+        }
+
+        // call api t o get initial the data
+        getInitialuser()
+
+
+
+
+
+
+        function getUserOnSearch(searchText){
+            console.log("searching for search text")
+
+            fetch(`https://dummyjson.com/users/search?q=${searchText}`)
+
+            .then((response)=>response.json())
+
+            .then((data)=>
+
+                // console.log(data)
+                 renderData(data.users))
+            .catch((err)=>{
+                console.log(err)
+            })
+        }
+        //  it is techniques for optimazaitaion code
+
+
+        //  common function debounce using closure
+        function debounce(callback, delay){
+            let timer
+            return function(...args){
+                // clear the previous time
+                clearTimeout(timer)
+                timer=setTimeout(()=>{
+                    callback(...args)
+
+                },2000)
+            }
+        }
+
+        const  debounceSearch=debounce(getUserOnSearch,500)
+
+
+
+         function renderData(users){
+            tableBody.innerHTML=""
+          
+            users.forEach((user) => {
+                const tr=document.createElement("tr")
+                const tdOne=document.createElement("td")
+                 const tdTwo=document.createElement("td")
+
+                 tdOne.innerText= user.firstName
+                 tdTwo.innerText= user.lastName
+                 tr.append(tdOne,tdTwo)
+                 tableBody.appendChild(tr)
+
+
+
+                
+            });
+
+         }
+
+         
+         
+
+
+        
+
+
+
+
+
+
+    </script>
+</body>
+</html>

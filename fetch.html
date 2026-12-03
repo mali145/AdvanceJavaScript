@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // const apiUrl="https://jsonplaceholder.typicode.com/posts"
+
+    function getPosts(apiUrl){
+        fetch(apiUrl)
+        .then((data)=>{
+            console.log(data,"")
+            
+            return data.json()
+
+        })
+        .then((JSONData)=>{
+            console.log(JSONData,"json data")
+
+        })
+        .catch((err)=>{
+            console.log(err ,"while fetching data")
+
+        })
+
+
+        
+
+
+    }
+
+    //  getPosts(apiUrl)
+
+
+ const apiUrl="https://jsonplaceholder.typicode.com/posts"
+
+  const newRecord={
+    userId: 1,
+    id :1,
+    title: "qui est esse est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beata",
+    body: "  nitesh neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+
+}
+ function createPost(newPost,apiUrl){
+    const url=`${apiUrl}/1`
+    console.log(url)
+    fetch(url,{
+        method:"PUT",
+        headers : {
+            "Content-Type" :"application/json"
+
+
+        },
+        body: JSON.stringify(newPost)
+
+
+
+    })
+    .then((response)=>{
+
+
+        console.log(response,response.ok,"response after while creating records")
+        // data.json()
+        console.log(response.ok);      // true
+        console.log(response.status);  // 204
+
+
+        if(!response.ok){
+            //  console.log("some err occured")
+            throw new Error("unable to fetch api also")
+            return
+        }
+        return response.json();
+
+
+    })
+    .then((dataInJson)=>{
+        console.log(dataInJson,"response after the post Api")
+    })
+    .catch((err)=>{
+        console.log(err,"err while craeting new post")
+    })
+ }
+
+    createPost(newRecord,apiUrl)
+
+    </script>
+    
+</body>
+</html>

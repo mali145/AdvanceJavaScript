@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form id="user-form">
+        <input type="text" placeholder="Full Name" id="fullName">
+        <input type="email" placeholder="Email" id="email">
+        <input type="password" placeholder="Password" id="password">
+        <input type="submit" value="Submit">
+    </form>
+
+    <ol id="list"></ol>
+
+    <script>
+        const fullNameInputBox = document.getElementById("fullName")
+        const emailInputBox = document.getElementById("email")
+        const passwordInputBox = document.getElementById("password")
+        const form = document.getElementById("user-form")
+        const ol = document.getElementById("list")
+
+
+        // Store data entered by user in input boxes in session storage
+        fullNameInputBox.addEventListener("input", (e) => {
+            sessionStorage.setItem("fullName", e.target.value)
+        })
+
+        emailInputBox.addEventListener("input", (e) => {
+            sessionStorage.setItem("email", e.target.value)
+        })
+
+        passwordInputBox.addEventListener("input", (e) => {
+            sessionStorage.setItem("password", e.target.value)
+        })
+
+        // Get previous filled data from session storage
+        const fullName = sessionStorage.getItem("fullName")
+        const email = sessionStorage.getItem("email")
+        const password = sessionStorage.getItem("password")
+
+
+        // If session storage had data populate that in input boxes
+            if (fullName) {
+                fullNameInputBox.value = fullName
+            }
+            if (email) {
+                emailInputBox.value = email
+            }
+            if (password) {
+                passwordInputBox.value = password
+            }
+
+
+        // If localstorage has previous data initialise it to variable users
+        const users = JSON.parse(localStorage.getItem("users")) || []
+
+        // On page load render prevous saved users
+        users.forEach((user)=>{
+            createUserList(user)
+        })
+
+
+        console.log(users,'users')
+
+        // Form validation
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault()
+
+
+            // Full name should contain firstName lastName
+            const fullName = fullNameInputBox.value.split(" ")
+
+            if(fullName.length != 2){
+                alert("Enter valid full name")
+                return 
+            }
+
+
+            // Email should always end with @gmail.com
+            const email = emailInputBox.value
+
+            if(!email.endsWith("@gmail.com")){
+                alert("Enter valid email")
+                return
+            }
+
+
+            // Password should contain 1 Capital letter, 1 Small letter, 1 special charecter & 1 number
+            const password = passwordInputBox.value
+
+            if(password.length<8){
+                alert("Enter atleast 8 charecter")
+                return
+            }
+
+            let hasSmallCharecter = false;
+            let hasCapitalCharecter = false;
+            let hasSpecialCharecter = false;
+            let hasNumber = false
+
+            console.log(password)
+
+            password.split("").forEach((char)=>{
+
+                // Check if it has atleast one small letter
+                if(char >= "a" && char <= "z"){
+                    hasSmallCharecter = true
+                }
+
+                // Check if it has atleast one capital letter
+                if(char >= "A" && char <="Z"){
+                    hasCapitalCharecter = true
+                }
+
+                // Check if it has atleast one speacial charecter
+                if("!@#$%^&*".includes(char)){
+                    hasSpecialCharecter = true
+                }
+
+                // Check if it has atleast one number
+                if(char>=0 && char <=9){
+                    hasNumber = true
+                }
+            })
+
+
+            if(!hasSmallCharecter || !hasCapitalCharecter || !hasSpecialCharecter || !hasNumber){
+                alert("Password should have small letter, capital letter, speacial charecter and number")
+                return
+            }
+
+            // Add user details in array and local storage
+            const user = {fullName, email, password}
+
+            users.push(user)
+
+            localStorage.setItem("users",JSON.stringify(users))
+
+            // Creat li element for new user
+            createUserList(user)
+
+            // Clear the form and session storage
+            e.target.reset()
+            window.sessionStorage.clear()
+        })
+
+
+        // Add new user into ordered list
+
+        function createUserList(userDetails){
+            const li = document.createElement("li")
+            const span = document.createElement("span")
+            span.textContent = `${userDetails.fullName} ${userDetails.email}`
+
+            li.appendChild(span)
+            ol.appendChild(li)
+        }
+
+    </script>
+
+</body>
+
+</html>

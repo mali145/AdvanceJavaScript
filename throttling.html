@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+        height: 200px;
+        width: 200px;
+        border:  1px solid black;
+
+
+    
+     }
+    </style>
+</head>
+
+<body>
+    <div id="box"></div>
+    <script>
+
+        const box=document.querySelector("#box")
+        box.addEventListener("mousemove" ,(e)=>{
+            throllingMouse()
+
+
+
+        })
+
+        function throttling(cb,interval){
+         let isGateOpen=true
+            return function(...arg){
+               
+
+                if(!isGateOpen) return
+
+                cb(...arg)
+                isGateOpen=false
+
+                setTimeout(()=>{
+                    isGateOpen=true
+                },interval)
+
+            }
+            
+
+        }
+        function  throttlingMouseMove(){
+            console.log(" mouse  is throllting")
+        }
+        const throllingMouse=throttling(throttlingMouseMove,1000)
+
+        // function one(){
+        //     setTimeout(()=>{
+        //         console.log("one executed")
+
+        // //     },1000)
+        // }
+        // function two(){
+        //     const p=Promise.resolve(()=>{
+        //         console.log("fatema")
+                
+
+        //     })
+
+
+        //  let cd=Date.now()
+
+
+
+        // while(Date.now()-cd <3000){
+        //     console.log("while loop")
+        // }
+        
+        // }
+        // two()
+
+
+          console.log("1")
+          setTimeout(()=>{
+            console.log("2")
+            setTimeout(()=>{
+                console.log("7")
+
+            },0)
+            Promise.resolve.then(()=>{
+                
+            })
+          },0)
+
+
+
+
+
+    </script>
+</body>
+</html>
